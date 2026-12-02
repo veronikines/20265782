@@ -1,16 +1,20 @@
-```html
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
     <title>LOQUEPINT3D</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
+
     <header id="inicio">
         <h1>LOQUEPINT3D</h1>
         <p>Impresiones 3D personalizadas</p>
@@ -18,44 +22,28 @@
 
     <nav>
         <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#productos">Productos</a></li>
-            <li><a href="#reseñas">Reseñas</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pages/productos.html">Productos</a></li>
+            <li><a href="pages/resenas.html">Reseñas</a></li>
+            <li><a href="pages/contacto.html">Contacto</a></li>
+            <li><a href="pages/carrito.html">Mi carrito</a></li>
         </ul>
     </nav>
 
     <main>
-        <section class="productos" id="productos">
-            <h2>Productos</h2>
 
-            <div class="contenedor-productos">
+        <section class="presentacion">
+            <h2>¡Bienvenidos a LOQUEPINT3D!</h2>
 
-                <article class="producto">
-                    <img src="img/llavero.jpeg" alt="Llavero personalizado">
-                    <h3>Llavero personalizado</h3>
-                    <p>Llavero impreso en 3D.</p>
-                    <p>$3.000</p>
-                    <button class="agregar-carrito">Agregar al carrito</button>
-                </article>
+            <p>
+                Creamos objetos únicos mediante impresión 3D,
+                combinando creatividad y diseño para darle vida
+                a tus ideas.
+            </p>
 
-                <article class="producto">
-                    <img src="img/macetaface.jpeg" alt="Maceta decorativa con forma de cara">
-                    <h3>Maceta decorativa</h3>
-                    <p> Hermosa Maceta impresa en 3D para decorar tus espacios.</p>
-                    <p>$20.000</p>
-                    <button class="agregar-carrito">Agregar al carrito</button>
-                </article>
+            <p>¡Descubrí nuestros productos y encontrá tu favorito!</p>
 
-                <article class="producto">
-                    <img src="img/figura.jpeg" alt="Figura personalizada impresa en 3D">
-                    <h3>Figura personalizada</h3>
-                    <p>Figura impresa en 3D diseñada especialmente para vos.</p>
-                    <p>$12.000</p>
-                    <button class="agregar-carrito">Agregar al carrito</button>
-                </article>
-
-            </div>
+            <a href="pages/productos.html">Ver nuestros productos</a>
         </section>
 
         <section class="reseñas" id="reseñas">
@@ -85,6 +73,7 @@
             <h2>Contacto</h2>
 
             <form action="https://formspree.io/f/xbgdzplo" method="POST">
+
                 <label for="nombre">Nombre:</label>
                 <input type="text" id="nombre" name="nombre" required>
 
@@ -95,14 +84,17 @@
                 <textarea id="mensaje" name="mensaje" required></textarea>
 
                 <button type="submit">Enviar</button>
+
             </form>
         </section>
+
     </main>
 
     <footer>
-        <p>LOQUEPINT3D - Impresiones 3D personalizadas -Mi Primer Pagina Web: Me dejan mensajes? los quiero </p>
+        <p>LOQUEPINT3D - Impresiones 3D personalizadas</p>
     </footer>
+
+    <script src="js/index.js" type="module"></script>
 
 </body>
 </html>
-```
