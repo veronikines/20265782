@@ -41,4 +41,18 @@ export const vaciarCarrito = () => {
     vaciarCarritoStorage();
     actualizarContador([]);
 };
+// Modificar la cantidad de un producto
+export const modificarCantidad = (id, cantidad) => {
+    const carrito = obtenerCarrito();
 
+    const producto = carrito.find(item => item.id === id);
+
+    if (producto) {
+        producto.cantidad = cantidad;
+    }
+
+    guardarCarrito(carrito);
+    actualizarContador(carrito);
+
+    return carrito;
+};
