@@ -84,3 +84,51 @@ botones.forEach(boton => {
 
 });
 
+// PRODUCTOS OBTENIDOS DESDE UNA API REST
+
+const contenedorAPI = document.getElementById("productos-container");
+
+const cargarProductosAPI = async () => {
+
+    try {
+        const respuesta = await fetch("https://fakestoreapi.com/products?limit=4");
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar los productos");
+        }
+
+        const productosAPI = await respuesta.json();
+
+        contenedorAPI.innerHTML = "";
+
+        productosAPI.forEach(producto => {
+
+            const tarjeta = document.createElement("article");
+            tarjeta.classList.add("producto-api");
+
+            const imagen = document.createElement("img");
+            imagen.src = producto.image;
+            imagen.alt = producto.title;
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = producto.title;
+
+            const precio = document.createElement("p");
+            precio.textContent = "Precio de referencia: USD $" + producto.price.toFixed(2);
+
+            tarjeta.appendChild(imagen);
+            tarjeta.appendChild(titulo);
+            tarjeta.appendChild(precio);
+
+            contenedorAPI.appendChild(tarjeta);
+        });
+
+    } catch (error) {
+        contenedorAPI.textContent = "No se pudieron cargar los productos. Intentá nuevamente más tarde.";
+        console.error("Error:", error);
+    }
+};
+
+if (contenedorAPI) {
+    cargarProductosAPI();
+}
