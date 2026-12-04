@@ -1,6 +1,6 @@
 
 import { obtenerCarrito } from "./storage.js";
-import { eliminarProducto, vaciarCarrito } from "./funcionesCarrito.js";
+import { eliminarProducto, vaciarCarrito, modificarCantidad } from "./funcionesCarrito.js";
 import { actualizarContador } from "./ui.js";
 
 const contenedorCarrito = document.getElementById("carrito-container");
@@ -26,23 +26,37 @@ const mostrarCarrito = () => {
     carrito.forEach(producto => {
 
         const tarjeta = document.createElement("div");
-
+        tarjeta.classList.add("producto");
         const imagen = document.createElement("img");
         imagen.src = producto.imagen;
         imagen.alt = producto.titulo;
         imagen.width = 120;
-
-const nombre = document.createElement("h3");
-nombre.textContent = producto.titulo;
-
+        const nombre = document.createElement("h3");
+        nombre.textContent = producto.titulo;
         const precio = document.createElement("p");
         precio.textContent = "Precio: $" + producto.precio;
-
         const cantidad = document.createElement("p");
         cantidad.textContent = "Cantidad: " + producto.cantidad;
+        const botonSumar = document.createElement("button");
+        botonSumar.textContent = "+";
+        botonSumar.addEventListener("click", () => {
+        modificarCantidad(producto.id, producto.cantidad + 1);
+        mostrarCarrito();
+});
 
-        const subtotal = producto.precio * producto.cantidad;
-        total = total + subtotal;
+       const botonRestar = document.createElement("button");
+       botonRestar.textContent = "-";
+       botonRestar.disabled = producto.cantidad <= 1;
+       botonRestar.addEventListener("click", () => {
+       modificarCantidad(producto.id, producto.cantidad - 1);
+        mostrarCarrito();
+});
+
+       const subtotal = producto.precio * producto.cantidad;
+       total = total + subtotal;
+
+        const textoSubtotal = document.createElement("p");
+        textoSubtotal.textContent = "Subtotal: $" + subtotal;
 
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar";
@@ -52,13 +66,16 @@ nombre.textContent = producto.titulo;
             mostrarCarrito();
         });
 
-        tarjeta.appendChild(nombre);
-        tarjeta.appendChild(imagen);
-        tarjeta.appendChild(precio);
-        tarjeta.appendChild(cantidad);
-        tarjeta.appendChild(botonEliminar);
+          tarjeta.appendChild(nombre);
+          tarjeta.appendChild(imagen);
+          tarjeta.appendChild(precio);
+          tarjeta.appendChild(cantidad);
+          tarjeta.appendChild(botonSumar);
+          tarjeta.appendChild(botonRestar);
+          tarjeta.appendChild(textoSubtotal);
+          tarjeta.appendChild(botonEliminar);
 
-        contenedorCarrito.appendChild(tarjeta);
+      contenedorCarrito.appendChild(tarjeta);
     });
 
     totalCarrito.textContent = "Total: $" + total;
@@ -74,4 +91,3 @@ botonVaciar.addEventListener("click", () => {
 
 // Mostrar el carrito al cargar la página
 mostrarCarrito();
-
